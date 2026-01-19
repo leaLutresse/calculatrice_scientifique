@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice Scientifique</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body id="body" class="bg-white text-[#42526c]">
+    <div class="flex flex-col h-screen">
+        <!-- premier inset ombre interne  est la pour l'ombre haut gauche et la deuxieme est la lumiere bas droite -->
+        <div class="flex gap-2 items-center p-2 m-5 rounded-full shadow-[inset_4px_4px_8px_rgba(0,0,0,0.35),inset_-4px_-4px_8px_rgba(255,255,255,0.15)] w-fit">
+            <!-- lune -->
+            <div id="lune" class="transition-all duration-200 w-10 h-10 flex items-center justify-center rounded-full cursor-pointer">
+                <img src="./assets/icons/moon.png" class="w-5" alt="">
+            </div>
+
+            <!-- SOLEIL -->
+            <div id="soleil" class="transition-all duration-200 w-10 h-10 flex items-center justify-center rounded-full cursor-pointer opacity-60">
+                <img src="./assets/icons/sun.png" class="w-5" alt="">
+            </div>
+        </div> 
+        <div id="zone_calcul" class="h-48">
+
+        </div>
+        <div id="zone_resultat" class="h-24">
+
+        </div>
+
+        <div class=" p-5 gap-3 flex flex-col mt-auto ">
+            <div class=" flex justify-between border-b-1 border-[#42526c] pb-3 mb-5">
+                <div class="flex justify-between w-28">
+                    <button type="button"><img src="./assets/icons/clock.png" alt=""></button>
+                    <button type="button"><img src="./assets/icons/ruler.png" alt=""></button>
+                    <button type="button"><img src="./assets/icons/square-radical.png" alt=""></button>
+                </div>
+                <div>
+                    <button type="button"><img src="./assets/icons/eraser gris.png" alt=""></button>
+                </div>
+            </div>
+            <div id="plus" class="hidden">
+                <div>
+                    <button type="button"><img src="./assets/icons/arrow-left-right.png" alt=""></button>
+                    <button type="button">Rad</button>
+                    <button type="button"><img src="./assets/icons/radical.png" alt=""></button>
+                    <button type="button">|x|</button>
+                </div>
+                <div>
+                    <button type="button">sin</button>
+                    <button type="button">cos</button>
+                    <button type="button">tan</button>
+                    <button type="button"><img src="./assets/icons/pi.png" alt=""></button>
+                </div>
+                <div>
+                    <button type="button">ln</button>
+                    <button type="button">log</button>
+                    <button type="button">1/x</button>
+                    <button type="button">e</button>
+                </div>
+                <div>
+                    <button type="button">e^x</button>
+                    <button type="button">x^2</button>
+                    <button type="button">x^y</button>
+                </div>
+            </div>
+            <div class="flex justify-between items-center">
+                <p>MC</p>
+                <p>MR</p>
+                <p>M+</p>
+                <p>M-</p>
+                <p>MS</p>
+            </div>
+            <div class="flex justify-between items-center">
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#dedede] font-medium text-2xl">C</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#dedede] font-medium text-2xl">( )</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#dedede] font-medium text-2xl">%</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl">/</button>
+            </div>
+            <div class="flex justify-between items-center">
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">7</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">8</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">9</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl">X</button>
+            </div>
+            <div class="flex justify-between items-center">
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">4</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">5</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">6</button>
+                <button type="button" class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl">-</button>
+            </div>
+            <div class="flex justify-between items-center">
+                <button type="button"  class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">1</button>
+                <button type="button"  class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">2</button>
+                <button type="button"  class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">3</button>
+                <button type="button"  class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl">+</button>
+            </div>
+            <div class="flex justify-between items-center">
+                <button type="button"  class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">+/-</button>
+                <button type="button"  class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">0</button>
+                <button type="button"  class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl">.</button>
+                <button type="button"  class="h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl">=</button>
+            </div>
+        </div>
+    </div>
+<!-- <script src="./scripts/scripts_mood.js"></script> -->
+</body>
+</html>
