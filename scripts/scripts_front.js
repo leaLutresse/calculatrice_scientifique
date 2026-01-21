@@ -1,0 +1,136 @@
+const moon = document.getElementById("lune");
+const sun = document.getElementById("soleil");
+const body = document.getElementById("body");
+const btn_math=document.getElementById("math");
+const zone_plus=document.getElementById("plus");
+const btn=document.querySelectorAll(".btn");
+const ftn=document.getElementById("fonction");
+const autre=document.getElementById("autre");
+const racine=document.getElementById("racine");
+const pi=document.getElementById("pi");
+const ruler=document.getElementById("ruler");
+const clock=document.getElementById("clock");
+const square=document.getElementById("square");
+const fonction=document.getElementById("fonction")
+
+console.log()
+
+// tableau de code tailwind
+const activeClasses_lune = [
+    "bg-white/90",
+    "opacity-100",
+    "shadow-[0_6px_12px_rgba(0,0,0,0.25),inset_0_1px_2px_rgba(255,255,255,0.8)]"
+];
+
+const activeClasses_soleil = [
+    "bg-[#42526c]",
+    "opacity-100",
+    "shadow-xl/20"
+];
+
+const inactiveClasses = [
+    "opacity-60",
+    "bg-transparent",
+    "shadow-none"
+];
+
+
+function setActive_lune(active, inactive) {
+    // ... (spread operator), transforme le tableau en plusieurs arguments pour add().
+    active.classList.add(...activeClasses_lune);
+    active.classList.remove(...inactiveClasses);
+
+    inactive.classList.remove(...activeClasses_soleil);
+    inactive.classList.add(...inactiveClasses);
+
+}
+function setActive_soleil(active, inactive) {
+    // ... (spread operator), transforme le tableau en plusieurs arguments pour add().
+    active.classList.add(...activeClasses_soleil);
+    active.classList.remove(...inactiveClasses);
+
+    inactive.classList.remove(...activeClasses_lune);
+    inactive.classList.add(...inactiveClasses);
+}
+
+moon.addEventListener("click", function (){
+    setActive_lune(moon, sun);
+    body.classList.remove("bg-white","text-[#42526c]");
+    body.classList.add("bg-[#42526c]","text-white");
+    btn.forEach(function(element){
+        element.classList.remove("shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)]")
+        element.classList.add("shadow-[6px_-6px_8px_rgba(255,255,255,0.15),-6px_5px_8px_rgba(0,0,0,0.2)]")
+    })
+    //modifier la source des differentes images quand le mode passe au sombre
+    racine.src="./assets/icons/radical blanc.png";
+    pi.src="./assets/icons/pi blanc.png";
+    autre.src="./assets/icons/arrow-left-right blanc.png";
+    ruler.src="./assets/icons/ruler blanc.png";
+    clock.src="./assets/icons/clock  blanc.png";
+    square.src="./assets/icons/square-radical blanc.png";
+
+    //modifier la couleur du trait
+    ftn.classList.remove("border-[#42526c]");
+    ftn.classList.add("border-white");
+    
+});
+sun.addEventListener("click", function (){
+    setActive_soleil(sun, moon),
+    body.classList.add("bg-white","text-[#42526c]")
+    body.classList.remove("bg-[#42526c]","text-white")
+    btn.forEach(function(element){
+        element.classList.remove("shadow-[6px_-6px_8px_rgba(255,255,255,0.15),-6px_5px_8px_rgba(0,0,0,0.2)]")
+        element.classList.add("shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)]")
+        
+    })
+    racine.src="./assets/icons/radical.png";
+    pi.src="./assets/icons/pi.png";
+    autre.src="./assets/icons/arrow-left-right.png";
+    ruler.src="./assets/icons/ruler.png";
+    clock.src="./assets/icons/clock.png";
+    square.src="./assets/icons/square-radical.png";
+
+    //modifier la couleur du trait
+    ftn.classList.remove("border-white");
+    ftn.classList.add("border-[#42526c]");
+    
+});
+
+
+btn_math.addEventListener("click", function() {
+
+    //si la zone est cache il faut l'afficher
+    if (zone_plus.classList.contains("hidden")) {
+        zone_plus.classList.remove("hidden")
+
+        setTimeout(() => {
+            zone_plus.classList.remove("opacity-0", "translate-y-4");
+            zone_plus.classList.add("opacity-100", "translate-y-0");
+        }, 100);
+
+        btn.forEach(function(element) {
+            
+            element.classList.remove("h-15");
+            element.classList.add("h-8");
+        });
+        ftn.classList.remove("mb-10");
+        ftn.classList.add("mb-5")
+
+    } else {//une fois la zone visible il faut cacher
+        
+        // on fait juste disparaitre
+        zone_plus.classList.add("hidden");
+       
+        
+        btn.forEach(function(element) {
+            element.classList.add("h-15");
+            element.classList.remove("h-8");
+        });
+        ftn.classList.add("mb-10");
+        ftn.classList.remove("mb-5")
+        
+    }
+    
+
+});
+
