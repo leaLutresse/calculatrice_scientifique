@@ -1,7 +1,7 @@
 const moon = document.getElementById("lune");
 const sun = document.getElementById("soleil");
 const body = document.getElementById("body");
-const btn_math=document.getElementById("math");
+const btn_math=document.getElementById("btn_math");
 const zone_plus=document.getElementById("plus");
 const btn=document.querySelectorAll(".btn");
 const ftn=document.getElementById("fonction");
@@ -10,11 +10,13 @@ const racine=document.getElementById("racine");
 const pi=document.getElementById("pi");
 const ruler=document.getElementById("ruler");
 const clock=document.getElementById("clock");
+const btn_clock=document.getElementById("btn_clock");
 const square=document.getElementById("square");
-const fonction=document.getElementById("fonction")
+const fonction=document.getElementById("fonction");
+const historique=document.getElementById("historique")
 
 console.log()
-
+// le mode sombre nuit et clair
 // tableau de code tailwind
 const activeClasses_lune = [
     "bg-white/90",
@@ -62,16 +64,19 @@ moon.addEventListener("click", function (){
         element.classList.add("shadow-[6px_-6px_8px_rgba(255,255,255,0.15),-6px_5px_8px_rgba(0,0,0,0.2)]")
     })
     //modifier la source des differentes images quand le mode passe au sombre
-    racine.src="./assets/icons/radical blanc.png";
-    pi.src="./assets/icons/pi blanc.png";
-    autre.src="./assets/icons/arrow-left-right blanc.png";
-    ruler.src="./assets/icons/ruler blanc.png";
-    clock.src="./assets/icons/clock  blanc.png";
-    square.src="./assets/icons/square-radical blanc.png";
+    racine.src="./assets/icons/radical_blanc.png";
+    pi.src="./assets/icons/pi_blanc.png";
+    autre.src="./assets/icons/arrow-left-right_blanc.png";
+    ruler.src="./assets/icons/ruler_blanc.png";
+    clock.src="./assets/icons/clock _blanc.png";
+    square.src="./assets/icons/square-radical_blanc.png";
 
     //modifier la couleur du trait
     ftn.classList.remove("border-[#42526c]");
     ftn.classList.add("border-white");
+    //modifier le fond de lhistorique
+    historique.classList.remove("bg-white","border-[#42526c]");
+    historique.classList.add("bg-[#42526c]","border-white");
     
 });
 sun.addEventListener("click", function (){
@@ -93,10 +98,14 @@ sun.addEventListener("click", function (){
     //modifier la couleur du trait
     ftn.classList.remove("border-white");
     ftn.classList.add("border-[#42526c]");
+
+    //modifier le fond de lhistorique
+    historique.classList.add("bg-white","border-[#42526c]");
+    historique.classList.remove("bg-[#42526c]","border-white");
     
 });
 
-
+//au niveau du boutgon math
 btn_math.addEventListener("click", function() {
 
     //si la zone est cache il faut l'afficher
@@ -133,4 +142,26 @@ btn_math.addEventListener("click", function() {
     
 
 });
+// au niveau de l'historique
+btn_clock.addEventListener("click", function(){
+    if (historique.classList.contains("hidden")) {
+        // ===== OUVERTURE =====
+        historique.classList.remove("hidden");
+
+        // laisser le temps au navigateur d’appliquer display:block
+        requestAnimationFrame(() => {
+            historique.classList.remove("opacity-0", "-translate-x-2");
+            historique.classList.add("opacity-100", "translate-x-0");
+        });
+    } else {
+       // ===== FERMETURE =====
+        historique.classList.remove("opacity-100", "translate-x-0");
+        historique.classList.add("opacity-0", "-translate-x-2");
+
+        // attendre la fin de l’animation AVANT hidden
+        setTimeout(() => {
+            historique.classList.add("hidden");
+        }, 300); // même durée que Tailwind
+    }
+})
 
