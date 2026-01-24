@@ -172,7 +172,10 @@ btn_retour.addEventListener("click", () => {
 
 // au niveau de l'historique
 btn_clock.addEventListener("click", function(){
-    
+    // si desktop → on ne fait RIEN
+    if (window.matchMedia("(min-width: 768px)").matches) {
+        return;
+    }
     if (historique.classList.contains("hidden")) {
         // ===== OUVERTURE =====
         historique.classList.remove("hidden");
