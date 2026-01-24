@@ -13,7 +13,12 @@ const clock=document.getElementById("clock");
 const btn_clock=document.getElementById("btn_clock");
 const square=document.getElementById("square");
 const fonction=document.getElementById("fonction");
-const historique=document.getElementById("historique")
+const historique=document.getElementById("historique");
+const btn_autre = document.getElementById("btn_autre");
+const zone_plus_encore = document.getElementById("plus_encore");
+const btn_retour = document.getElementById("btn_retour");
+const zone= document.getElementById("zone")
+
 
 console.log()
 // le mode sombre nuit et clair
@@ -105,17 +110,17 @@ sun.addEventListener("click", function (){
     
 });
 
-//au niveau du boutgon math
+//au niveau du bouton math
 btn_math.addEventListener("click", function() {
 
     //si la zone est cache il faut l'afficher
-    if (zone_plus.classList.contains("hidden")) {
-        zone_plus.classList.remove("hidden")
+    if (zone.classList.contains("hidden")) {
+        zone.classList.remove("hidden")
 
         setTimeout(() => {
-            zone_plus.classList.remove("opacity-0", "translate-y-4");
-            zone_plus.classList.add("opacity-100", "translate-y-0");
-        }, 100);
+            zone.classList.remove("opacity-0", "translate-y-4");
+            zone.classList.add("opacity-100", "translate-y-0");
+        }, );
 
         btn.forEach(function(element) {
             
@@ -127,23 +132,47 @@ btn_math.addEventListener("click", function() {
 
     } else {//une fois la zone visible il faut cacher
         
-        // on fait juste disparaitre
-        zone_plus.classList.add("hidden");
-       
-        
-        btn.forEach(function(element) {
-            element.classList.add("h-15");
-            element.classList.remove("h-8");
-        });
-        ftn.classList.add("mb-10");
-        ftn.classList.remove("mb-5")
-        
-    }
-    
+            // animation uniquement
+        zone.classList.remove("opacity-100", "translate-y-0");
+        zone.classList.add("opacity-0", "translate-y-4");
+
+        //  attendre la fin de l’animation
+        setTimeout(() => {
+            zone.classList.add("hidden");
+
+            //  MAINTENANT seulement on change les tailles
+            btn.forEach(function(element) {
+                element.classList.add("h-15");
+                element.classList.remove("h-8");
+            });
+
+            ftn.classList.add("mb-10");
+            ftn.classList.remove("mb-5");
+
+            // reset contenu
+            zone_plus.classList.remove("hidden");
+            zone_plus_encore.classList.add("hidden");
+
+        }, 100); // même durée que Tailwind
+     }
 
 });
+
+
+// changer le contenu des bouttons de math
+btn_autre.addEventListener("click", () => {
+    zone_plus.classList.add("hidden");
+    zone_plus_encore.classList.remove("hidden");
+});
+
+btn_retour.addEventListener("click", () => {
+    zone_plus_encore.classList.add("hidden");
+    zone_plus.classList.remove("hidden");
+});
+
 // au niveau de l'historique
 btn_clock.addEventListener("click", function(){
+    
     if (historique.classList.contains("hidden")) {
         // ===== OUVERTURE =====
         historique.classList.remove("hidden");
