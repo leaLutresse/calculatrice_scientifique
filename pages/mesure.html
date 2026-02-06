@@ -3,327 +3,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Convertisseur</title>
+    <title>Convertisseur d'unités</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .active-tab {
+            background-color: #42526c;
+            color: white;
+            font-weight: 600;
+        }
+        .btn {
+            transition: all 0.2s ease;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .result-box {
+            min-height: 64px;
+        }
+    </style>
 </head>
 <body>
-    <div>
-        <a href="../index.html"><p class="flex items-center gap-2"><img src="../assets/icons/square-arrow-left.png" alt="" srcset="">Convettisseur d'unites</p></a>
-        <p class="mt-5">
-            <ul class="flex gap-6">
-                <li><a href="#Aire">Aire</a></li>
-                <li><a href="#Longueur">Longueur</a></li>
-                <li><a href="#Temperature">Temperature</a></li>
-                <li><a href="#Volume">Volume</a></li>
-                <li><a href="#Masse">Masse</a></li>
-                <li><a href="#Données">Données</a></li>
-                <li><a href="#Vitesse">Vitesse</a></li>
-                <li><a href="#Temps">Temps</a></li>
-                <!-- <li><a href="#">Pourboire</a></li> -->
-            </ul>
-        </p>
-    </div>
-    <div class="flex gap-6">
-        <section id="Aire">
-           <div>
-                <select name="" id="">
-                    <option value="">Acres (ac)</option>
-                    <option value=""> Ares (a)</option>
-                    <option value=""> Hectares (ha)</option>
-                    <option value="">Centiemètres carrés (cm <sub>2</sub>)</option>
-                    <option value="">Pieds carrés (ft <sup>2</sup>)</option>
-                    <option value="">Pouces carrés (in <sup>2</sup>)</option>
-                    <option value="">Mètre carrés (m <sup>2</sup>)</option>
-                </select>
-                <div id="zone_calcul" class="h-32">
-                    <input id="display_calcul" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Acres (ac)</option>
-                    <option value=""> Ares (a)</option>
-                    <option value=""> Hectares (ha)</option>
-                    <option value="">Centiemètres carrés (cm <sub>2</sub>)</option>
-                    <option value="">Pieds carrés (ft <sup>2</sup>)</option>
-                    <option value="">Pouces carrés (in <sup>2</sup>)</option>
-                    <option value="">Mètre carrés (m <sup>2</sup>)</option>
-                </select>
-                <div id="zone_calcul2" class="h-32">
-                    <input id="display_calcul2" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-        </section>
-        <section id="Longeur">
-            <div>
-                <select name="" id="">
-                    <option value="">Millimetres (mm)</option>
-                    <option value="">Centimetres (mm)</option>
-                    <option value="">Mètres (m)</option>
-                    <option value="">Kilomètres (km)</option>
-                    <option value="">Pouces (in)</option>
-                    <option value="">Pieds (ft)</option>
-                    <option value="">Yards (yd)</option>
-                    <option value="">Miles (mi)</option>
-                    <option value="">Milles nautiques (NM)</option>
-                    <option value="">Mils (mil)</option>
-                </select>
-                <div id="zone_calcul3" class="h-32">
-                    <input id="display_calcul3" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Millimetres (mm)</option>
-                    <option value="">Centimetres (mm)</option>
-                    <option value="">Mètres (m)</option>
-                    <option value="">Kilomètres (km)</option>
-                    <option value="">Pouces (in)</option>
-                    <option value="">Pieds (ft)</option>
-                    <option value="">Yards (yd)</option>
-                    <option value="">Miles (mi)</option>
-                    <option value="">Milles nautiques (NM)</option>
-                    <option value="">Mils (mil)</option>
-                </select>
-                <div id="zone_calcul31" class="h-32">
-                    <input id="display_calcul31" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
+    <header class=" p-3">
+        <div class=" flex items-center  gap-2 mb-2">
+            <a href="../index.html">
+            <img src="../assets/icons/square-arrow-left.png" alt="" class="">
+            </a>
+            <h1 class="font-medium  ">Convertisseur d’unités</h1>
+        </div>
+        <div class="flex border-b border-gray-200">
             
-        </section>
-        <section id="Temperature">
+            <button id="tab-aire" class="active-tab flex-1 py-4 text-center font-medium transition-colors duration-200">
+                Aire
+            </button>
+            <button id="tab-longueur" class="flex-1 py-4 text-center font-medium text-gray-600 hover:bg-gray-100 transition-colors duration-200">
+                Longueur
+            </button>
+            <button id="tab-temperature" class="flex-1 py-4 text-center font-medium text-gray-600 hover:bg-gray-100 transition-colors duration-200">
+                Température
+            </button>
+            <button id="tab-volume" class="flex-1 py-4 text-center font-medium text-gray-600 hover:bg-gray-100 transition-colors duration-200">
+                Volume
+            </button>
+        </div>
+    </header>
+    <!-- Zone de conversion - Aire par defaut -->
+    <div id="content-aire" class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ">
             <div>
-                <select name="" id="">
-                    <option value="">Celcius (<sup>o</sup>C)</option>
-                    <option value=""> Farenheit (<sup>o</sup>F )</option>
-                    <option value=""> Kelvin (K)</option>
-                </select>
-                <div id="zone_calcul4" class="h-32">
-                    <input id="display_calcul4" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
+                <label class="block text-gray-700 mb-2 font-medium" for="">De</label>
+                <div class="relative">
+                    <select class="w-full border border-gray-300 rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option selected>Acres</option>
+                        <option>Mètres carrés</option>
+                        <option>Hectares</option>
+                        <option>Pieds carrés</option>
+                        <option>Kilomètres carrés</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        
+                    </div>
                 </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Celcius (<sup>o</sup>C)</option>
-                    <option value=""> Farenheit (<sup>o</sup>F )</option>
-                    <option value=""> Kelvin (K)</option>
-                </select>
-                <div id="zone_calcul41" class="h-32">
-                    <input id="display_calcul41" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
+                <div class="mt-4">
+                    <input type="number" value="1" class="w-full border border-gray-300 rounded-lg p-3 text-2xl font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                 </div>
-           </div>
-        </section>
-        <section id="Volume">
+            </div>
+                
             <div>
-                <select name="" id="">
-                    <option value="">Gallons britanniques (gal)</option>
-                    <option value=""> Gallons americains (gal)</option>
-                    <option value=""> Litres (L)</option>
-                    <option value="">Millilitres (mL)</option>
-                    <option value="">Centimetres cubes  (cm <sup>3</sup>)</option>
-                    <option value="">Metres cubes  (m <sup>3</sup>)</option>
-                    <option value="">Pouces cubes  (in <sup>3</sup>)</option>
-                    <option value="">Pieds cubes  (ft <sup>3</sup>)</option>
-                </select>
-                <div id="zone_calcul5" class="h-32">
-                    <input id="display_calcul5" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
+                <label class="block text-gray-700 mb-2 font-medium" for="">À</label>
+                <div class="relative">
+                    <select class="w-full border border-gray-300 rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>Acres</option>
+                        <option selected>Mètres carrés</option>
+                        <option>Hectares</option>
+                        <option>Pieds carrés</option>
+                        <option>Kilomètres carrés</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        
+                    </div>
                 </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Gallons britanniques (gal)</option>
-                    <option value=""> Gallons americains (gal)</option>
-                    <option value=""> Litres (L)</option>
-                    <option value="">Millilitres (mL)</option>
-                    <option value="">Centimetres cubes  (cm <sup>3</sup>)</option>
-                    <option value="">Metres cubes  (m <sup>3</sup>)</option>
-                    <option value="">Pouces cubes  (in <sup>3</sup>)</option>
-                    <option value="">Pieds cubes  (ft <sup>3</sup>)</option>
-                </select>
-                <div id="zone_calcul51" class="h-32">
-                    <input id="display_calcul51" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
+                <div class="mt-4 result-box flex items-center border border-gray-300 rounded-lg p-3 bg-gray-50">
+                    <span class="text-2xl font-medium text-gray-800" id="aire-result">4 046,8564224</span>
+                    <span class="ml-2 text-gray-600"></span>
                 </div>
-           </div>
-        </section>
-        <section id="Masse">
-            <div>
-                <select name="" id="">
-                    <option value="">Tonnes (t)</option>
-                    <option value=""> Tonnes britanniques(t)</option>
-                    <option value="">Tonnes americains (t)</option>
-                    <option value="">Livres (lb)</option>
-                    <option value="">Onces (oz)</option>
-                    <option value="">Kilogrammes(kg)</option>
-                    <option value="">Grammes(g)</option>
-                </select>
-                <div id="zone_calcul6" class="h-32">
-                    <input id="display_calcul6" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Tonnes (t)</option>
-                    <option value=""> Tonnes britanniques(t)</option>
-                    <option value="">Tonnes americains (t)</option>
-                    <option value="">Livres (lb)</option>
-                    <option value="">Onces (oz)</option>
-                    <option value="">Kilogrammes(kg)</option>
-                    <option value="">Grammes(g)</option>
-                </select>
-                <div id="zone_calcul61" class="h-32">
-                    <input id="display_calcul61" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-        </section>
-        <section id="Donnees">
-            <div>
-                <select name="" id="">
-                    <option value="">Bits (bit) </option>
-                    <option value=""> Octets (o)</option>
-                    <option value=""> Kilooctets (ko)</option>
-                    <option value=""> kibioctets (KiB)</option>
-                    <option value="">Megaoctets (Mo)</option>
-                    <option value="">Mébioctets (MiB)</option>
-                    <option value="">Gigaoctets (Go)</option>
-                    <option value="">Gibioctets (GiB)</option>
-                    <option value="">Teraoctets (To)</option>
-                    <option value="">Tébioctets (TiB)</option>
-                </select>
-                <div id="zone_calcul7" class="h-32">
-                    <input id="display_calcul7" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Bits (bit) </option>
-                    <option value=""> Octets (o)</option>
-                    <option value=""> Kilooctets (ko)</option>
-                    <option value=""> kibioctets (KiB)</option>
-                    <option value="">Megaoctets (Mo)</option>
-                    <option value="">Mébioctets (MiB)</option>
-                    <option value="">Gigaoctets (Go)</option>
-                    <option value="">Gibioctets (GiB)</option>
-                    <option value="">Teraoctets (To)</option>
-                    <option value="">Tébioctets (TiB)</option>
-                </select>
-                <div id="zone_calcul71" class="h-32">
-                    <input id="display_calcul71" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-        </section>
-        <section id="Vitesse">
-            <div>
-                <select name="" id="">
-                    <option value="">Metres par seconde (m/s)</option>
-                    <option value=""> Metres par heure (m/h)</option>
-                    <option value=""> Kilometres par seconde (km/s)</option>
-                    <option value="">Kilometres par heure (km/h)</option>
-                    <option value="">Pouces par seconde (in/s)</option>
-                    <option value="">Pouces par heure (in/h)</option>
-                    <option value="">Pieds par seconde (ft/s)</option>
-                    <option value="">Pieds par heure (ft/h)</option>
-                    <option value="">Miles par seconde (mi/s)</option>
-                    <option value="">Miles par heure (mi/h)</option>
-                    <option value="">Noeuds (Kn)</option>
-                </select>
-                <div id="zone_calcul8" class="h-32">
-                    <input id="display_calcul8" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Metres par seconde (m/s)</option>
-                    <option value=""> Metres par heure (m/h)</option>
-                    <option value=""> Kilometres par seconde (km/s)</option>
-                    <option value="">Kilometres par heure (km/h)</option>
-                    <option value="">Pouces par seconde (in/s)</option>
-                    <option value="">Pouces par heure (in/h)</option>
-                    <option value="">Pieds par seconde (ft/s)</option>
-                    <option value="">Pieds par heure (ft/h)</option>
-                    <option value="">Miles par seconde (mi/s)</option>
-                    <option value="">Miles par heure (mi/h)</option>
-                    <option value="">Noeuds (Kn)</option>
-                </select>
-                <div id="zone_calcul81" class="h-32">
-                    <input id="display_calcul81" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-        </section>
-        <section id="Temps">
-            <div>
-                <select name="" id="">
-                    <option value="">Millisecondes (ms)</option>
-                    <option value=""> Secondes (s)</option>
-                    <option value=""> Minutes (min)</option>
-                    <option value="">Heures (h)</option>
-                    <option value="">Jours (j)</option>
-                    <option value="">Semaines</option>
-                </select>
-                <div id="zone_calcul9" class="h-32">
-                    <input id="display_calcul9" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Millisecondes (ms)</option>
-                    <option value=""> Secondes (s)</option>
-                    <option value=""> Minutes (min)</option>
-                    <option value="">Heures (h)</option>
-                    <option value="">Jours (j)</option>
-                    <option value="">Semaines</option>
-                </select>
-                <div id="zone_calcul91" class="h-32">
-                    <input id="display_calcul91" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-        </section>
-        <!-- <section id="Pourboire">
-            <div>
-                <select name="" id="">
-                    <option value="">Celcius (<sup>o</sup>C)</option>
-                    <option value=""> Farenheit (<sup>o</sup>F )</option>
-                    <option value=""> Kelvin (K)</option>
-                </select>
-                <div id="zone_calcul4" class="h-32">
-                    <input id="display_calcul4" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-           <div>
-                <select name="" id="">
-                    <option value="">Celcius (<sup>o</sup>C)</option>
-                    <option value=""> Farenheit (<sup>o</sup>F )</option>
-                    <option value=""> Kelvin (K)</option>
-                </select>
-                <div id="zone_calcul41" class="h-32">
-                    <input id="display_calcul41" type="text"  class="w-full text-right pr-2 text-sm md:text-2xl bg-transparent outline-none h-full caret-[#42526c] placeholder:text-[#9aa3b2]" autofocus  placeholder="0">
-                </div>
-           </div>
-        </section> -->
+            </div>
+        </div>     
+            
     </div>
-    <div>
-        <div class="flex justify-between items-center space-y-1.5">
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full">7</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full" >8</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full">9</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl md:w-35 md:rounded-full">←</button>
-        </div>
-        <div>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full">4</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full" >5</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full">6</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl md:w-35 md:rounded-full">C</button>
-        </div>
-        <div> 
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full">1</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full" >2</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full">3</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl md:w-35 md:rounded-full hidden">←</button></div>
-        <div>
-             <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full">±</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full" >0</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-35 md:rounded-full">,</button>
-            <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-15 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] bg-[#ffa905] text-white text-2xl md:w-35 md:rounded-full">←</button>
+    <div id="content-longueur" class="p-6 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-gray-700 mb-2 font-medium" for="">De</label>
+                <div class="relative">
+                    <select class="w-full border border-gray-300 rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option selected>Mètres</option>
+                        <option>Centimètres</option>
+                        <option>Kilomètres</option>
+                        <option>Pieds</option>
+                        <option>Pouces</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <input type="number" value="1" class="w-full border border-gray-300 rounded-lg p-3 text-2xl font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+            </div>
+                
+            <div>
+                <label class="block text-gray-700 mb-2 font-medium" for="">À</label>
+                <div class="relative">
+                    <select class="w-full border border-gray-300 rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>Mètres</option>
+                        <option selected>Centimètres</option>
+                        <option>Kilomètres</option>
+                        <option>Pieds</option>
+                        <option>Pouces</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        
+                    </div>
+                </div>
+                <div class="mt-4 result-box flex items-center border border-gray-300 rounded-lg p-3 bg-gray-50">
+                    <span class="text-2xl font-medium text-gray-800" id="longueur-result">100</span>
+                    <span class="ml-2 text-gray-600"></span>
+                </div>
+            </div>
         </div>
     </div>
+    <!-- Zone de conversion - Température (cachée par défaut) -->
+    <div id="content-temperature" class="p-6 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-gray-700 mb-2 font-medium" for="">De</label>
+                <div class="relative">
+                    <select class="w-full border border-gray-300 rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option selected>Celsius</option>
+                        <option>Fahrenheit</option>
+                        <option>Kelvin</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <input type="number" value="0" class="w-full border border-gray-300 rounded-lg p-3 text-2xl font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+            </div>
+                
+            <div>
+                <label class="block text-gray-700 mb-2 font-medium" for="">À</label>
+                <div class="relative">
+                    <select class="w-full border border-gray-300 rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>Celsius</option>
+                        <option selected>Fahrenheit</option>
+                        <option>Kelvin</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        
+                    </div>
+                </div>
+                <div class="mt-4 result-box flex items-center border border-gray-300 rounded-lg p-3 bg-gray-50">
+                    <span class="text-2xl font-medium text-gray-800" id="temperature-result">32</span>
+                    <span class="ml-2 text-gray-600"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+    <!-- Zone de conversion - Volume (cachée par défaut) -->
+    <div id="content-volume" class="p-6 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-gray-700 mb-2 font-medium" for="">De</label>
+                <div class="relative">
+                    <select class="w-full border border-gray-300 rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option selected>Litres</option>
+                        <option>Millilitres</option>
+                        <option>Mètres cubes</option>
+                        <option>Gallons</option>
+                        <option>Pintes</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <input type="number" value="1" class="w-full border border-gray-300 rounded-lg p-3 text-2xl font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+            </div>
+                
+            <div>
+                <label class="block text-gray-700 mb-2 font-medium" for="">À</label>
+                <div class="relative">
+                    <select class="w-full border border-gray-300 rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>Litres</option>
+                        <option selected>Millilitres</option>
+                        <option>Mètres cubes</option>
+                        <option>Gallons</option>
+                        <option>Pintes</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        
+                    </div>
+                </div>
+                <div class="mt-4 result-box flex items-center border border-gray-300 rounded-lg p-3 bg-gray-50">
+                    <span class="text-2xl font-medium text-gray-800" id="volume-result">1000</span>
+                    <span class="ml-2 text-gray-600"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div >
+        <div class="border-t border-gray-200 p-4 ">
+            <div class="grid grid-cols-3 gap-3 mb-3">
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">7</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">8</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">9</button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mb-3">
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">4</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">5</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">6</button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mb-3">
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">1</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">2</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-25 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">3</button>
+            </div>
+            <div class="grid grid-cols-4 gap-3">
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-20 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full hover:bg-orange-500">+/-</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-20 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">0</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-20 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full">,</button>
+                <button type="button" class="btn transition-transform duration-300 ease-out h-15 w-20 rounded-full shadow-[4px_4px_8px_rgba(255,255,255,0.15),-6px_-5px_8px_rgba(0,0,0,0.2)] font-medium text-2xl md:w-full md:rounded-full flex items-center justify-center" ><img src="../assets/icons/delete.png" alt=""></button>
+            </div>
+        </div>
+        <div class="flex items-center justify-center">
+            copyRight © 2026 -  <a href="" class="font-semibold text-orange-500 px-1"> Bilo'o Lea lutresse</a>
+        </div>
+    </div>
+    <script src="../scripts/mesure.js"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@ const ftn = document.getElementById("fonction");
 const historique = document.getElementById("historique");
 
 // const racine = document.getElementById("racine");
-const pi = document.getElementById("pi");
+
 const autre = document.getElementById("autre");
 const retour=document.getElementById("retour");
 const ruler = document.getElementById("ruler");
@@ -79,7 +79,6 @@ moon.addEventListener("click", function (){
     })
     //modifier la source des differentes images quand le mode passe au sombre
     // racine.src="./assets/icons/radical_blanc.png";
-    pi.src="./assets/icons/pi_blanc.png";
     autre.src="./assets/icons/arrow-left-right_blanc.png";
     retour.src="./assets/icons/arrow-right-left_blanc.png";
     ruler.src="./assets/icons/ruler_blanc.png";
@@ -104,7 +103,7 @@ sun.addEventListener("click", function (){
         
     })
     // racine.src="./assets/icons/radical.png";
-    pi.src="./assets/icons/pi.png";
+    
     autre.src="./assets/icons/arrow-left-right.png";
     ruler.src="./assets/icons/ruler.png";
     clock.src="./assets/icons/clock.png";

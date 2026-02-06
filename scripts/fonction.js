@@ -5,6 +5,8 @@ const historique_zone = document.getElementById("historique");
 const calcul=document.getElementById("calcul")
 // Tous les boutons
 const buttons = document.querySelectorAll(".btn");
+const buttons1 = document.querySelectorAll(".btn1");
+const mode = document.getElementById("mode");
 //Stockage de l’expression entreer au clavier
 let expression = "";
 
@@ -49,7 +51,7 @@ function factoriel(n) {
     }
     return result;
 }
-
+ 
 // convertir certains operateurs
 function convertisseur_symbole(expr) {
     return expr
@@ -58,11 +60,30 @@ function convertisseur_symbole(expr) {
         // .replace(/h/g, "/100");
         // .replace(//)
 }
+// le boutton effacer
+buttons1.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+        //gommerè_
+       if (btn.id === "gomme") {
+            effacer_caractere();
+            return;
+        }
+    });
+});
+
+let Deg = true; // Par défaut en degrés
+// Fonction pour convertir en radians si on est en degrés
+function toRadians(value) {
+    return Deg ? (value * Math.PI) / 180 : value;
+}
+function toDegrees(value) {
+    return Deg ? value * 180 / Math.PI : value;
+}
 
 // les bouttons
 buttons.forEach(function(btn) {
     btn.addEventListener("click", function() {
-        //recupere le text ecirt sur le bouton trim permet d'enlever les espaces
+        //recupere le text ecirt sur le bouton trim permet d'enlever les espaces ←, 1, + 
         const value = btn.innerText.trim();
 
         // effacer
@@ -72,10 +93,8 @@ buttons.forEach(function(btn) {
             update_resultat("");
             return;
         }
-        //gommer
-        if (value === "←") {
-            effacer_caractere();
-        }
+        
+
 
         //egalite
         if (value === "=") {
@@ -136,7 +155,10 @@ buttons.forEach(function(btn) {
 
         // decimal
         if (value === ".") {
-            expression += ".";
+            if(!expression.includes(".")) {
+                expression += ".";
+            }
+            
             update_calcul();
             return;
         }
@@ -220,6 +242,92 @@ buttons.forEach(function(btn) {
             expression = result.toString();
             return;
         }
+
+        //x eleve au carre
+        if (btn.id==="x2") {
+            if (expression === "") {
+                return;
+            }
+            const exprAvant = Number(expression);
+            if (isNaN(exprAvant)) {
+                update_resultat("Erreur");
+                return;
+            }
+            const exprAffiche = `${exprAvant}^2`;
+            const result = exprAvant *exprAvant;
+
+            // afficher l'expression
+            expression = exprAffiche;
+            update_calcul();
+
+            // afficher le résultat
+            update_resultat(result);
+
+            // historique
+            add_history(exprAffiche, result);
+
+            // continuer avec le résultat
+            expression = result.toString();
+        }
+        //x eleve au carre
+        if (btn.id ==="xn") {
+            if (expression === "") {
+                return;
+            }
+            const exprAvant = Number(expression);
+            if (isNaN(exprAvant)) {
+                update_resultat("Erreur");
+                return;
+            }
+            const n=prompt("Entrer la valeur de n");
+            if (isNaN(n)) {
+                update_resultat("Erreur");
+                return;
+            }
+            const exprAffiche = `${exprAvant}^${n}`;
+            const result = Math.pow(exprAvant, n);
+
+            // afficher l'expression
+            expression = exprAffiche;
+            update_calcul();
+
+            // afficher le résultat
+            update_resultat(result);
+
+            // historique
+            add_history(exprAffiche, result);
+
+            // continuer avec le résultat
+            expression = result.toString();
+        }
+        //2 fois x
+        if (btn.id ==="2x") {
+            if (expression === "") {
+                return;
+            }
+            const exprAvant = Number(expression);
+            if (isNaN(exprAvant)) {
+                update_resultat("Erreur");
+                return;
+            }
+            
+            const exprAffiche = `2^${exprAvant}`;
+            const result = 2*exprAvant;
+
+            // afficher l'expression
+            expression = exprAffiche;
+            update_calcul();
+
+            // afficher le résultat
+            update_resultat(result);
+
+            // historique
+            add_history(exprAffiche, result);
+
+            // continuer avec le résultat
+            expression = result.toString();
+        }
+
         //logarithme
         if (value === "ln") {
             if (expression === "") {
@@ -247,6 +355,23 @@ buttons.forEach(function(btn) {
             expression = result.toString();
             return;
 
+        }
+        //pi 
+        if (value === "π") {
+            const exprAvant = Math.PI.toString();
+            const exprAffiche='π'
+            //affichage
+            expression = exprAffiche
+            update_calcul();
+            //calcul
+            const result= exprAvant
+            update_resultat(result);
+            // historique
+            add_history(exprAffiche, result);
+
+            expression = result.toString();
+
+            return;
         }
         // logarithme
         if (value === "log") {
@@ -468,5 +593,160 @@ buttons.forEach(function(btn) {
             }
             return;
         }
+        
+        if (value === "Rad") {
+            
+            if (Deg) {
+            mode.textContent = "RAD";
+            Deg = false;
+            } else {
+                mode.textContent = "DEG";
+                Deg = true;
+            }
+        }
+
+        // SIN
+        if (value === "sin") {
+            //verifie que la zone de calcul est vide
+            if (expression === "") return;
+            const exprAvant = expression;  
+            const exprAffiche = `sin(${exprAvant})`;
+            //ici je transforme  le texte en nombre je calcule la racine cubique
+            const result = Math.sin((Number(exprAvant)));
+            //affichage
+            expression = exprAffiche;
+            update_calcul();
+            //resultat
+            update_resultat(result);
+            add_history(exprAffiche, result);
+                
+            expression = result.toString();
+            
+            return;
+        }
+
+        // COS
+        if (value === "cos") {
+            //verifie que la zone de calcul est vide
+            if (expression === "") return;
+            const exprAvant = expression;  
+            const exprAffiche = `cos(${exprAvant})`;
+            //ici je transforme  le texte en nombre je calcule la racine cubique
+            const result = Math.cos((Number(exprAvant)));
+            //affichage
+            expression = exprAffiche;
+            update_calcul();
+            //resultat
+            update_resultat(result);
+            add_history(exprAffiche, result);
+                
+            expression = result.toString();
+            
+            return;
+        }
+
+        // TAN
+        if (value === "tan") {
+            //verifie que la zone de calcul est vide
+            if (expression === "") return;
+            const exprAvant = Number(expression);  
+            
+
+            let rad = toRadians(exprAvant);
+
+            // Vérifie si tan(x) est indéfini
+            if (Math.abs(Math.cos(rad)) < 1e-10) { // cos(x) proche de 0
+                update_resultat("Non défini");
+                add_history(`tan(${expression})`, "Non défini");
+                expression = "";
+                update_calcul();
+                return;
+            }
+            const exprAffiche = `tan(${exprAvant})`;
+            //ici je transforme  le texte en nombre je calcule la racine cubique
+            const result = Math.tan(rad);
+            //affichage
+            expression = exprAffiche;
+            update_calcul();
+            //resultat
+            update_resultat(result);
+            add_history(exprAffiche, result);
+                
+            expression = result.toString();
+            
+            return;
+        }
+        //sin-1
+        if (value === "sin⁻¹") {
+            if (expression === "") return;
+
+            const exprAvant = Number(expression);
+
+            if (isNaN(exprAvant) || exprAvant < -1 || exprAvant > 1) {
+                update_resultat("Non défini");
+                return;
+            }
+
+            const exprAffiche = `sin⁻¹(${expression})`;
+            const result = toDegrees(Math.asin(exprAvant));
+
+            expression = exprAffiche;
+            update_calcul();
+            update_resultat(result);
+            add_history(exprAffiche, result);
+
+            expression = result.toString();
+            return;
+        }
+        //cos-1
+        if (value === "cos⁻¹") {
+            if (expression === "") return;
+
+            const exprAvant = Number(expression);
+
+            if (isNaN(exprAvant) || exprAvant < -1 || exprAvant > 1) {
+                update_resultat("Non défini");
+                return;
+            }
+
+            const exprAffiche = `cos⁻¹(${expression})`;
+            const result = toDegrees(Math.acos(exprAvant));
+
+            expression = exprAffiche;
+            update_calcul();
+            update_resultat(result);
+            add_history(exprAffiche, result);
+
+            expression = result.toString();
+            return;
+        }
+        //tan-1
+        if (value === "tan⁻¹") {
+            if (expression === "") return;
+
+            const exprAvant = Number(expression);
+
+            if (isNaN(exprAvant) || exprAvant < -1 || exprAvant > 1) {
+                update_resultat("Non défini");
+                return;
+            }
+
+            const exprAffiche = `tan⁻¹(${expression})`;
+            const result = toDegrees(Math.atan(exprAvant));
+
+            expression = exprAffiche;
+            update_calcul();
+            update_resultat(result);
+            add_history(exprAffiche, result);
+
+            expression = result.toString();
+            return;
+        }
+
     });
 });
+
+
+
+
+
